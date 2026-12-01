@@ -1,2 +1,4 @@
-const message: string = "Hello from tsx!";
+const message: string = 'Hello from tsx!';
 console.log(message);
+
+export const sayHello = () => message;

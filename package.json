@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest",
     "dev": "pnpm --filter \"./days/**\" dev",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0"
+    "oxlint": "^1.96.0",
+    "vitest": "^5.1.2"
   }
 }
