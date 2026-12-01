@@ -5,12 +5,29 @@ import z from 'zod';
 import { today } from '../today';
 import { DayYearParams } from '../day-year-params/day-year-params.schema';
 
+// readArgs
+// If no year: use this year when in december, last year when not
+// If no day, in december - use today's day
+// If no day, outside december - throw and ask for day or day/year
+// If day and no year - fallback to most recent december year
+// If day and year - woopie
+
+// applyDefaults
+// Have defaults applied like const { day = today, year = mostRecentYear } = options;
+
+// Parse and validate
+// Have unvalidated and valid types and vars - RawArgs and PuzzleDate as a plaindate using infer
+
+// Use Formatting and mapper functions - date format - padded values
+// Use running command functions
+// Copying folder function
+
 const root = join(import.meta.dirname, '..', '..');
 
 const [dayParam, yearParam] = process.argv.slice(2);
 
-if (!dayParam && !yearParam && today.month !== 12) {
-  console.error('Not December, please specify day or year');
+if (!yearParam && today.month !== 12) {
+  console.error('Not December, please specify year');
   process.exit(1);
 }
 
