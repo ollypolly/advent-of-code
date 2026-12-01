@@ -1,6 +1,6 @@
 import { Input, Counts } from './types';
 
-const multiply = (numbers: readonly number[]) =>
+const product = (numbers: readonly number[]) =>
   numbers.reduce((acc, val) => acc * val, 1);
 
 const calculateAndSortCounts = (numbers: Input) => {
@@ -22,7 +22,7 @@ export const solution = (input: Input) => {
   const leastFreq = counts.keys().toArray().slice(-3);
 
   return {
-    part1: multiply(mostFreq),
-    part2: multiply(leastFreq),
+    part1: product(mostFreq),
+    part2: product(leastFreq),
   };
 };
