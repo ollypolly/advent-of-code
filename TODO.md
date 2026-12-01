@@ -1,10 +1,8 @@
-- Add script to fetch input and store store aoc session cookie in .env.local
-  - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
-- Add zod schema to validate new day script
 - Add oxlint config and rules for correctness, suspicious, perf, pedantic, unicorn/filename-case 
 - Workflow where I create a PR for each solution
   - Protect main
   - Run checks in CI on prs
-- Add some logging tool like pnpm dev -withVals - node debug package
+- Add script to fetch input and store store aoc session cookie in .env.local
+  - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
+- Add some logging tool like pnpm dev -withVals - node debug packag
   - Some sort of hmr on the back of this - so i can start dev and then save and see the values and outputs
-- Add import alias'

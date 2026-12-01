@@ -13,7 +13,7 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "check": "tsc && oxlint && vitest run",
-    "new": "tsx scripts/new-day.ts"
+    "new": "tsx scripts/new-day/new-day.ts"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +25,7 @@
     "oxlint": "^1.96.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }
