@@ -1,7 +1,5 @@
 import { input } from '../input';
-
-type OccMap = Map<number, number>;
-type NumberInput = number[];
+import { NumberInput, OccMap } from './types';
 
 const calculateOccurrences = (numbers: NumberInput) => {
   const occMap = new Map();
