@@ -3,21 +3,25 @@ import { NumberInput, OccMap } from './types';
 const multiplyArr = (numbers: NumberInput) =>
   numbers.reduce((acc, val) => acc * val, 1);
 
-const calculateAndSortOccurrences = (numbers: NumberInput) => {
-  const occMap: OccMap = new Map();
-  numbers.forEach((n) => occMap.set(n, (occMap.get(n) ?? 0) + 1));
+const calculateAndSortCounts = (numbers: NumberInput) => {
+  const countMap: OccMap = new Map();
+  numbers.forEach((n) => countMap.set(n, (countMap.get(n) ?? 0) + 1));
 
-  return new Map([...occMap].toSorted(([, a], [, b]) => b - a));
+  return new Map(
+    [...countMap].toSorted(
+      ([numA, countA], [numB, countB]) => countB - countA || numB - numA,
+    ),
+  );
 };
 
 export const solution = (numbers: NumberInput) => {
-  const occMap = calculateAndSortOccurrences(numbers);
+  const occMap = calculateAndSortCounts(numbers);
 
-  const highestOcc = occMap.keys().take(3).toArray();
-  const lowestOcc = [...occMap.keys()].slice(-3);
+  const highestCounts = occMap.keys().take(3).toArray();
+  const lowestCounts = [...occMap.keys()].slice(-3);
 
   return {
-    part1: multiplyArr(highestOcc),
-    part2: multiplyArr(lowestOcc),
+    part1: multiplyArr(highestCounts),
+    part2: multiplyArr(lowestCounts),
   };
 };
