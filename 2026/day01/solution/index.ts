@@ -1,4 +1,4 @@
-import { input } from './input';
+import { puzzleInput } from './puzzle-input';
 import { solution } from './solution';
 
-console.log(solution(input));
+console.log(solution(puzzleInput));

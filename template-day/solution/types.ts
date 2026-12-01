@@ -1,2 +1,2 @@
-export type Input = string;
+export type PuzzleInput = string;
 export type Result = string;

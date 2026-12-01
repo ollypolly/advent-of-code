@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { solution } from './solution';
-import { Input, Result } from './types';
+import { PuzzleInput, Result } from './types';
 
-const expectSolution = (input: Input, result: Result) =>
+const expectSolution = (input: PuzzleInput, result: Result) =>
   expect(solution(input)).toStrictEqual(result);
 
 test('example test', () => {

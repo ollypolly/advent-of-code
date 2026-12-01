@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { solution } from './solution';
-import { Input, Result } from './types';
-import { input } from './input';
+import { PuzzleInput, Result } from './types';
+import { puzzleInput } from './puzzle-input';
 
-const expectSolution = (input: Input, result: Result) =>
+const expectSolution = (input: PuzzleInput, result: Result) =>
   expect(solution(input)).toStrictEqual(result);
 
 test('multiplies most and least frequent', () => {
@@ -20,7 +20,7 @@ test('breaks tie counts by higher numbers', () => {
 });
 
 test('part1 and part2 real answers correct', () => {
-  expectSolution(input, {
+  expectSolution(puzzleInput, {
     mostFreqProduct: 50516100,
     leastFreqProduct: 65444400,
   });

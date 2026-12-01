@@ -1,9 +1,9 @@
-import { Input, Counts, Result } from './types';
+import { PuzzleInput, Counts, Result } from './types';
 
 const product = (numbers: readonly number[]) =>
   numbers.reduce((acc, val) => acc * val, 1);
 
-const calculateAndSortCounts = (numbers: Input) => {
+const calculateAndSortCounts = (numbers: PuzzleInput) => {
   const counts: Counts = new Map();
   numbers.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1));
 
@@ -11,12 +11,14 @@ const calculateAndSortCounts = (numbers: Input) => {
     counts
       .entries()
       .toArray()
-      .sort(([numA, countA], [numB, countB]) => countB - countA || numB - numA),
+      .toSorted(
+        ([numA, countA], [numB, countB]) => countB - countA || numB - numA,
+      ),
   );
 };
 
-export const solution = (input: Input): Result => {
-  const counts = calculateAndSortCounts(input);
+export const solution = (puzzleInput: PuzzleInput): Result => {
+  const counts = calculateAndSortCounts(puzzleInput);
 
   const mostFreqProduct = product(counts.keys().take(3).toArray());
   const leastFreqProduct = product(counts.keys().toArray().slice(-3));

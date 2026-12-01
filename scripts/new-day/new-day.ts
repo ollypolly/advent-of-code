@@ -9,11 +9,9 @@ const root = join(import.meta.dirname, '..', '..');
 
 const [dayParam, yearParam] = process.argv.slice(2);
 
-if (!dayParam && !yearParam) {
-  if (today.month !== 12) {
-    console.error('Not December, please specify day or year');
-    process.exit(1);
-  }
+if (!dayParam && !yearParam && today.month !== 12) {
+  console.error('Not December, please specify day or year');
+  process.exit(1);
 }
 
 const unparsedDay = dayParam ?? today.day.toString();
@@ -41,5 +39,3 @@ execFileSync(`pnpm`, [`pkg`, `set`, `name=@aoc/${year}-day${day}`], {
 });
 
 execFileSync('pnpm', ['i'], { cwd: root, stdio: 'inherit' });
-
-// TODO fetch input using AOC cookie in env.local

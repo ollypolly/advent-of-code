@@ -1,1 +1,1 @@
-export * from './readInput';
+export * from './read-input';
