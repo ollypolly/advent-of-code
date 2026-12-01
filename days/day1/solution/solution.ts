@@ -1,4 +1,4 @@
-import { Input, Counts } from './types';
+import { Input, Counts, Result } from './types';
 
 const product = (numbers: readonly number[]) =>
   numbers.reduce((acc, val) => acc * val, 1);
@@ -15,14 +15,14 @@ const calculateAndSortCounts = (numbers: Input) => {
   );
 };
 
-export const solution = (input: Input) => {
+export const solution = (input: Input): Result => {
   const counts = calculateAndSortCounts(input);
 
-  const mostFreq = product(counts.keys().take(3).toArray());
-  const leastFreq = product(counts.keys().toArray().slice(-3));
+  const mostFreqProduct = product(counts.keys().take(3).toArray());
+  const leastFreqProduct = product(counts.keys().toArray().slice(-3));
 
   return {
-    mostFreq,
-    leastFreq,
+    mostFreqProduct,
+    leastFreqProduct,
   };
 };
