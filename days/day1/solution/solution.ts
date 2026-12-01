@@ -1,4 +1,3 @@
-import { input } from '../input';
 import { NumberInput, OccMap } from './types';
 
 const multiplyArr = (numbers: NumberInput) =>
