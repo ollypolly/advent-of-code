@@ -1,2 +1,4 @@
 - Add script to fetch input and store store aoc session cookie in .env.local
   - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
+- Add vitest benchmarking to template 
+  - Check big O notation on puzzles
