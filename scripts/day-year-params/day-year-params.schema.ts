@@ -1,7 +1,7 @@
 import * as z from 'zod';
-import { today } from './today';
+import { today } from '../today';
 
-export const NewDayParams = z
+export const DayYearParams = z
   .object({
     day: z.coerce
       .number()

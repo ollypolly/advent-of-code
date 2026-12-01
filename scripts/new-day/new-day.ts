@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { join } from 'node:path';
-import { NewDayParams } from './params.schema';
 import z from 'zod';
-import { today } from './today';
+import { today } from '../today';
+import { DayYearParams } from '../day-year-params/day-year-params.schema';
 
 const root = join(import.meta.dirname, '..', '..');
 
@@ -17,7 +17,10 @@ if (!dayParam && !yearParam && today.month !== 12) {
 const unparsedDay = dayParam ?? today.day.toString();
 const unparsedYear = yearParam ?? today.year.toString();
 
-const result = NewDayParams.safeParse({ day: unparsedDay, year: unparsedYear });
+const result = DayYearParams.safeParse({
+  day: unparsedDay,
+  year: unparsedYear,
+});
 if (result.error) {
   console.error(z.prettifyError(result.error));
   process.exit(1);

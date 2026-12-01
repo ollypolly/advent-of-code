@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { NewDayParams } from './params.schema';
+import { DayYearParams } from './day-year-params.schema';
 
 it.each([
   {
@@ -33,5 +33,5 @@ it.each([
     valid: true,
   },
 ])('valid and invalid tests', ({ day, year, valid }) => {
-  expect(NewDayParams.safeParse({ day, year }).success).toBe(valid);
+  expect(DayYearParams.safeParse({ day, year }).success).toBe(valid);
 });
