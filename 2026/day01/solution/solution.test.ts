@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { solution } from './solution';
-import { input } from '../input';
 import { Input, Result } from './types';
+import { input } from './input';
 
 const expectSolution = (input: Input, result: Result) =>
   expect(solution(input)).toStrictEqual(result);
