@@ -1,6 +1,6 @@
-import { NumberInput } from './solution/types';
+import { Input } from './solution/types';
 
-export const input: NumberInput = [
+export const input: Input = [
   452, 657, 840, 399, 288, 594, 188, 628, 957, 893, 185, 466, 633, 113, 785,
   594, 262, 142, 387, 194, 587, 223, 342, 481, 330, 444, 956, 605, 321, 381,
   177, 385, 827, 245, 506, 556, 581, 437, 947, 336, 303, 902, 588, 584, 296,

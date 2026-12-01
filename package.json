@@ -6,6 +6,7 @@
   "scripts": {
     "test": "vitest",
     "dev": "pnpm --filter \"./days/**\" dev",
+    "typecheck": "tsc",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",

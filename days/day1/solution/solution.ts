@@ -18,11 +18,11 @@ const calculateAndSortCounts = (numbers: Input) => {
 export const solution = (input: Input) => {
   const counts = calculateAndSortCounts(input);
 
-  const mostFreq = counts.keys().take(3).toArray();
-  const leastFreq = counts.keys().toArray().slice(-3);
+  const mostFreq = product(counts.keys().take(3).toArray());
+  const leastFreq = product(counts.keys().toArray().slice(-3));
 
   return {
-    part1: product(mostFreq),
-    part2: product(leastFreq),
+    mostFreq,
+    leastFreq,
   };
 };
