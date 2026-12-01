@@ -1,5 +1,3 @@
-- Update the repo so it supports every year - remove 26 in repo name - make 20*/*/days the packages
-  - Add scopes to packages
 - Add node types and read inputs from file - git ignore the input files
 - Add command to bootstrap new dayx package
   - Add script to fetch input and store store aoc session cookie in .env.local
