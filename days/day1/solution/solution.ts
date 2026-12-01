@@ -1,6 +1,7 @@
 import { Input, Counts } from './types';
 
-const multiply = (numbers: Input) => numbers.reduce((acc, val) => acc * val, 1);
+const multiply = (numbers: readonly number[]) =>
+  numbers.reduce((acc, val) => acc * val, 1);
 
 const calculateAndSortCounts = (numbers: Input) => {
   const counts: Counts = new Map();
