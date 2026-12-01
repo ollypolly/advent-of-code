@@ -4,7 +4,7 @@ import { NumberInput, OccMap } from './types';
 const multiplyArr = (numbers: NumberInput) =>
   numbers.reduce((acc, val) => acc * val);
 
-const calculateOccurrences = (numbers: NumberInput) => {
+const calculateAndSortOccurrences = (numbers: NumberInput) => {
   const occMap: OccMap = new Map();
   numbers.forEach((n) => occMap.set(n, (occMap.get(n) ?? 0) + 1));
 
@@ -12,7 +12,7 @@ const calculateOccurrences = (numbers: NumberInput) => {
 };
 
 export const solution = (numbers: NumberInput) => {
-  const occMap = calculateOccurrences(numbers);
+  const occMap = calculateAndSortOccurrences(numbers);
 
   const highestOcc = occMap.keys().take(3).toArray();
   const lowestOcc = [...occMap.keys()].slice(-3);
