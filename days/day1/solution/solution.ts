@@ -8,9 +8,10 @@ const calculateAndSortCounts = (numbers: Input) => {
   numbers.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1));
 
   return new Map(
-    [...counts].toSorted(
-      ([numA, countA], [numB, countB]) => countB - countA || numB - numA,
-    ),
+    counts
+      .entries()
+      .toArray()
+      .sort(([numA, countA], [numB, countB]) => countB - countA || numB - numA),
   );
 };
 
@@ -18,7 +19,7 @@ export const solution = (input: Input) => {
   const counts = calculateAndSortCounts(input);
 
   const mostFreq = counts.keys().take(3).toArray();
-  const leastFreq = [...counts.keys()].slice(-3);
+  const leastFreq = counts.keys().toArray().slice(-3);
 
   return {
     part1: multiply(mostFreq),
