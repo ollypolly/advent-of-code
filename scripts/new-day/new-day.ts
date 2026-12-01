@@ -26,11 +26,11 @@ if (result.error) {
   process.exit(1);
 }
 
-const { day: unpaddedDay, year } = result.data;
-const day = String(unpaddedDay).padStart(2, '0');
-const date = Temporal.PlainDate.from({ day: unpaddedDay, month: 12, year });
+const { day, year } = result.data;
+const dayName = String(day).padStart(2, '0');
+const date = Temporal.PlainDate.from({ day, month: 12, year });
 
-const path = join(root, `${year}`, `day${day}`);
+const path = join(root, `${year}`, `day${dayName}`);
 if (fs.existsSync(path)) {
   const formattedDate = date.toLocaleString(undefined, { dateStyle: 'long' });
   console.error(`${formattedDate}'s Puzzle already exists`);
@@ -39,7 +39,7 @@ if (fs.existsSync(path)) {
 
 fs.cpSync(`${root}/template-day`, path, { recursive: true });
 
-execFileSync(`pnpm`, [`pkg`, `set`, `name=@aoc/${year}-day${day}`], {
+execFileSync(`pnpm`, [`pkg`, `set`, `name=@aoc/${year}-day${dayName}`], {
   cwd: path,
 });
 
