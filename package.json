@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "private": "true",
+  "private": true,
   "scripts": {
     "test": "vitest",
     "dev": "pnpm --filter \"./20*/**\" dev",
@@ -12,12 +12,14 @@
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "check": "tsc && oxlint && vitest run"
+    "check": "tsc && oxlint && vitest run",
+    "new": "tsx scripts/new-day.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@aoc/util": "workspace:^",
     "@types/node": "^26.6.11",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",

@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "private": true,
+  "exports": [
+    "./index.ts"
+  ],
   "scripts": {
     "test": "vitest",
     "dev": "tsx ./solution/index.ts"

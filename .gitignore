@@ -1,3 +1,4 @@
 node_modules
 .vitest/
 input.txt
+!template-day/input.txt

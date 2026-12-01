@@ -1,7 +1,7 @@
-- Add command to bootstrap new dayx package
-  - Add script to fetch input and store store aoc session cookie in .env.local
-    - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
-- Add oxlint config and rules for correctness, suspicious, perf, pedantic
+- Add script to fetch input and store store aoc session cookie in .env.local
+  - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
+- Add zod schema to validate new day script
+- Add oxlint config and rules for correctness, suspicious, perf, pedantic, unicorn/filename-case 
 - Workflow where I create a PR for each solution
   - Protect main
   - Run checks in CI on prs
