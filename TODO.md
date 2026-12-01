@@ -1,6 +1,9 @@
 - Add some logging tool like pnpm dev -withVals - node debug package
+  - Some sort of hmr on the back of this - so i can start dev and then save and see the values and outputs
 - Add node types and read inputs from file - git ignore the input files
 - Add command to bootstrap new dayx package
   - Add script to fetch input and store store aoc session cookie in .env.local
     - https://www.reddit.com/r/adventofcode/wiki/faqs/automation
 - Add oxlint config and rules for correctness, suspicious, perf, pedantic
+- Workflow where I create a PR for each solution
+  - Run checks in CI
