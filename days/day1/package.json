@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
-    "dev": "tsx ./solution/solution.ts"
+    "dev": "tsx ./solution/index.ts"
   },
   "keywords": [],
   "author": "",

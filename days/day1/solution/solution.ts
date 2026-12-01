@@ -22,5 +22,3 @@ export const solution = (numbers: NumberInput) => {
     part2: multiplyArr(lowestOcc),
   };
 };
-
-console.log(solution(input));
