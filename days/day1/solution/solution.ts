@@ -1,24 +1,23 @@
-import { NumberInput, OccMap } from './types';
+import { Input, Counts } from './types';
 
-const multiply = (numbers: NumberInput) =>
-  numbers.reduce((acc, val) => acc * val, 1);
+const multiply = (numbers: Input) => numbers.reduce((acc, val) => acc * val, 1);
 
-const calculateAndSortCounts = (numbers: NumberInput) => {
-  const countMap: OccMap = new Map();
-  numbers.forEach((n) => countMap.set(n, (countMap.get(n) ?? 0) + 1));
+const calculateAndSortCounts = (numbers: Input) => {
+  const counts: Counts = new Map();
+  numbers.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1));
 
   return new Map(
-    [...countMap].toSorted(
+    [...counts].toSorted(
       ([numA, countA], [numB, countB]) => countB - countA || numB - numA,
     ),
   );
 };
 
-export const solution = (numbers: NumberInput) => {
-  const occMap = calculateAndSortCounts(numbers);
+export const solution = (input: Input) => {
+  const counts = calculateAndSortCounts(input);
 
-  const mostFreq = occMap.keys().take(3).toArray();
-  const leastFreq = [...occMap.keys()].slice(-3);
+  const mostFreq = counts.keys().take(3).toArray();
+  const leastFreq = [...counts.keys()].slice(-3);
 
   return {
     part1: multiply(mostFreq),

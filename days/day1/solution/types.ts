@@ -1,2 +1,2 @@
-export type OccMap = Map<number, number>;
-export type NumberInput = readonly number[];
+export type Counts = Map<number, number>;
+export type Input = readonly number[];
