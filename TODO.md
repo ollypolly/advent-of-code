@@ -1,0 +1,2 @@
+- Add some logging tool like pnpm dev -withVals - node debug package
+- Add node types and read inputs from file - git ignore the input files
