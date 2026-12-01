@@ -28,10 +28,12 @@ if (result.error) {
 
 const { day: unpaddedDay, year } = result.data;
 const day = String(unpaddedDay).padStart(2, '0');
+const date = Temporal.PlainDate.from({ day: unpaddedDay, month: 12, year });
 
 const path = join(root, `${year}`, `day${day}`);
 if (fs.existsSync(path)) {
-  console.error('Path already exists');
+  const formattedDate = date.toLocaleString(undefined, { dateStyle: 'long' });
+  console.error(`${formattedDate}'s Puzzle already exists`);
   process.exit(1);
 }
 
