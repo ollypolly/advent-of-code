@@ -15,7 +15,7 @@ export const solution = (numbers: NumberInput) => {
   const occMap = calculateOccurrences(numbers);
 
   const highestOcc = occMap.keys().take(3).toArray();
-  const lowestOcc = [...occMap.keys()].toReversed().slice(0, 3);
+  const lowestOcc = [...occMap.keys()].slice(-3);
 
   return {
     part1: multiplyArr(highestOcc),
