@@ -1,6 +1,6 @@
 import { NumberInput, OccMap } from './types';
 
-const multiplyArr = (numbers: NumberInput) =>
+const multiply = (numbers: NumberInput) =>
   numbers.reduce((acc, val) => acc * val, 1);
 
 const calculateAndSortCounts = (numbers: NumberInput) => {
@@ -17,11 +17,11 @@ const calculateAndSortCounts = (numbers: NumberInput) => {
 export const solution = (numbers: NumberInput) => {
   const occMap = calculateAndSortCounts(numbers);
 
-  const highestCounts = occMap.keys().take(3).toArray();
-  const lowestCounts = [...occMap.keys()].slice(-3);
+  const mostFreq = occMap.keys().take(3).toArray();
+  const leastFreq = [...occMap.keys()].slice(-3);
 
   return {
-    part1: multiplyArr(highestCounts),
-    part2: multiplyArr(lowestCounts),
+    part1: multiply(mostFreq),
+    part2: multiply(leastFreq),
   };
 };
