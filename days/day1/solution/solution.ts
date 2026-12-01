@@ -1,7 +1,7 @@
 import { NumberInput, OccMap } from './types';
 
 const multiplyArr = (numbers: NumberInput) =>
-  numbers.reduce((acc, val) => acc * val);
+  numbers.reduce((acc, val) => acc * val, 1);
 
 const calculateAndSortOccurrences = (numbers: NumberInput) => {
   const occMap: OccMap = new Map();
