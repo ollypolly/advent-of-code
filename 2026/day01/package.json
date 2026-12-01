@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "test": "vitest",
-    "dev": "tsx ./solution/index.ts"
+    "dev": "tsx watch ./solution/index.ts",
+    "dev:debug": "tsx watch --inspect ./solution/index.ts"
   },
   "keywords": [],
   "author": "",
