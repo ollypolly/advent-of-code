@@ -1,4 +1,4 @@
-import { Part1Result, Part2Result, Waypoint, Waypoints, waypoints } from "./types";
+import { Distance, Waypoint, Waypoints, waypoints } from "./types";
 
 const START_POSITION: Waypoint = "r";
 const WAYPOINTS_LENGTH = waypoints.length;
@@ -12,7 +12,7 @@ const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
 };
 
 // Part 1
-export const calculateProgramDistance = (program: Waypoints): Part1Result => {
+export const calculateProgramDistance = (program: Waypoints): Distance => {
   const positions = [START_POSITION, ...program];
   const moves = positions.slice(1).map((to, i) => [positions[i], to] as const);
 
@@ -26,6 +26,6 @@ const rearrangeProgram = (program: Waypoints) => {
 };
 
 // Part 2
-export const calculateRearrangedDistance = (program: Waypoints): Part2Result => {
+export const calculateRearrangedDistance = (program: Waypoints): Distance => {
   return calculateProgramDistance(rearrangeProgram(program));
 };
