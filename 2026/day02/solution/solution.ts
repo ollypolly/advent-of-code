@@ -1,4 +1,4 @@
-import { Distance, Part1Result, Part2Result, PuzzleInput, Waypoint, waypoints } from "./types";
+import { Part1Result, Part2Result, PuzzleInput, Waypoint, waypoints } from "./types";
 
 const repeatedWaypoints = Array.from({ length: 2 }, () => waypoints).flat();
 
@@ -27,40 +27,12 @@ export const calculateProgramDistance = (puzzleInput: PuzzleInput): Part1Result 
 };
 
 const rearrangeProgram = (puzzleInput: PuzzleInput) => {
-  const reorderedInput: PuzzleInput = [];
-  const options = [...puzzleInput];
-  const length = puzzleInput.length;
-  let prevWaypoint: Waypoint = "r";
+  // Waypoints in order of highest distance from the start r
+  const order: PuzzleInput = ["r", "v", "b", "g", "y", "o"];
 
-  // For each possible space i the program
-  for (let i = 0; i < length; i++) {
-    // Find highest distance of the unique options
-    const uniqueWaypoints = [...new Set(options)];
-    const optionDistances: Map<Waypoint, Distance> = new Map();
-
-    uniqueWaypoints.forEach((wp) => {
-      const distance = distanceToWaypoint(wp, prevWaypoint);
-      optionDistances.set(wp, distance);
-    });
-
-    const sortedOptions = optionDistances
-      .entries()
-      .toArray()
-      .toSorted(
-        ([waypointA, distanceA], [waypointB, distanceB]) =>
-          distanceB - distanceA || waypointB.localeCompare(waypointA),
-      );
-
-    const [best, ..._rest] = sortedOptions;
-
-    if (best) {
-      const bestOptionWaypoint = best[0];
-      reorderedInput.push(bestOptionWaypoint);
-
-      const bestOptionIndex = options.findIndex((el) => el === bestOptionWaypoint);
-      options.splice(bestOptionIndex, 1);
-    }
-  }
+  const reorderedInput: PuzzleInput = puzzleInput.toSorted(
+    (a, b) => order.indexOf(a) - order.indexOf(b),
+  );
 
   return reorderedInput;
 };
