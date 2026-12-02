@@ -14,17 +14,9 @@ const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
 // Part 1
 export const calculateProgramDistance = (program: Waypoints): Part1Result => {
   const positions = [START_POSITION, ...program];
-  let distance = 0;
+  const moves = positions.slice(1).map((to, i) => [positions[i], to] as const);
 
-  positions.forEach((from, index) => {
-    const to = positions[index + 1];
-
-    if (to) {
-      distance += distanceToWaypoint(from, to);
-    }
-  });
-
-  return distance;
+  return moves.reduce((distance, [from, to]) => distance + distanceToWaypoint(from, to), 0);
 };
 
 const rearrangeProgram = (program: Waypoints) => {
