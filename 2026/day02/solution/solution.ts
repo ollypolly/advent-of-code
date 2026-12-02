@@ -16,11 +16,11 @@ export const calculateProgramDistance = (program: Waypoints): Part1Result => {
   const positions = [START_POSITION, ...program];
   let distance = 0;
 
-  positions.forEach((wp, index) => {
-    const nextWaypoint = positions[index + 1];
+  positions.forEach((from, index) => {
+    const to = positions[index + 1];
 
-    if (nextWaypoint) {
-      distance += distanceToWaypoint(wp, nextWaypoint);
+    if (to) {
+      distance += distanceToWaypoint(from, to);
     }
   });
 

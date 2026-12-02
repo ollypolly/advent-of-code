@@ -2,7 +2,7 @@ import { readInput } from "@aoc/util";
 import { RawInput, Waypoint, Waypoints, waypoints } from "./types";
 
 const isWaypoint = (char: string): char is Waypoint => {
-  return waypoints.some((wp) => wp === char);
+  return waypoints.some((waypoint) => waypoint === char);
 };
 
 export const formatInput = (input: RawInput) => input.split("").filter((wp) => isWaypoint(wp));
