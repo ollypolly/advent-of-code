@@ -1,10 +1,14 @@
 # TODO
 
 - move template
-- make CLI package and move scripts
-- clean up harness
-- visualizations vite app with optional visualization.ts in the packages
-- Add vitest benchmarking to template
+- make CLI package and move scripts - use `citty`
+- refactor new-day
+- add fetch-input
+- clean up harness - raw input is a bit useless
+  - readInput assumes where the input.txt is
+  - unused package.json fields
+- visualizations vite app with optional visualization.ts in the packages - `p5.js`
+- Add `vitest` benchmarking to template
   - Check big O notation on puzzles
 
 Example folder structure:
