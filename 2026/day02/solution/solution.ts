@@ -3,6 +3,13 @@ import { Distance, Waypoint, Waypoints, waypoints } from "./types";
 const START_POSITION: Waypoint = "r";
 const WAYPOINTS_LENGTH = waypoints.length;
 
+// [1, 2, 3, 4] => [[1, 2], [2, 3], [3, 4]]
+const pairwise = <T>(arr: T[]) =>
+  arr.slice(1).map((next, i) => {
+    const current = arr[i];
+    return [current, next] as const;
+  });
+
 const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
   const fromIndex = waypoints.indexOf(from);
   const toIndex = waypoints.indexOf(to);
@@ -14,7 +21,7 @@ const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
 // Part 1
 export const calculateProgramDistance = (program: Waypoints): Distance => {
   const positions = [START_POSITION, ...program];
-  const moves = positions.slice(1).map((to, i) => [positions[i], to] as const);
+  const moves = pairwise(positions);
 
   return moves.reduce((distance, [from, to]) => distance + distanceToWaypoint(from, to), 0);
 };
