@@ -1,9 +1,9 @@
-import { PuzzleInput, Part1Result, Part2Result } from "./types";
+import { RawInput } from "@aoc/harness";
 
-export const part1 = (_puzzleInput: PuzzleInput): Part1Result => {
+export const part1 = (_puzzleInput: RawInput) => {
   return "replace me";
 };
 
-export const part2 = (_puzzleInput: PuzzleInput): Part2Result => {
+export const part2 = (_puzzleInput: RawInput) => {
   return "replace me";
 };
