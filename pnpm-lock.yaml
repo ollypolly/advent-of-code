@@ -35,6 +35,8 @@ importers:
 
   2026/day01: {}
 
+  2026/day02: {}
+
   packages/util: {}
 
 packages:
