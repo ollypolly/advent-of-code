@@ -3,5 +3,7 @@ export type Waypoint = (typeof waypoints)[number];
 export type RawInput = string;
 export type PuzzleInput = Waypoint[];
 
-export type Part1Result = number;
-export type Part2Result = number;
+export type Distance = number;
+
+export type Part1Result = Distance;
+export type Part2Result = Distance;

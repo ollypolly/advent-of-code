@@ -34,5 +34,5 @@ test("The program groovyyoyo could be rearranged for a total distance of 55", ()
 });
 
 test("The program roygbvroygbvroygbv could be rearranged for a total distance of 103", () => {
-  expectPart2(formatInput("vrvbvg"), 103);
+  expectPart2(formatInput("roygbvroygbvroygbv"), 103);
 });
