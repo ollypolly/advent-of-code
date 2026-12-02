@@ -17,3 +17,4 @@
 // error if save fails
 
 // Move to harness?
+// Or move all cli stuff to CLI exposed through the "bin" field in package.json

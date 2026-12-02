@@ -1,3 +1,2 @@
 - Add vitest benchmarking to template 
   - Check big O notation on puzzles
-- Update template to allow x parts
