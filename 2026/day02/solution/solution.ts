@@ -1,8 +1,9 @@
-import { PuzzleInput, Result, waypoints } from "./types";
+import { Part1Result, Part2Result, PuzzleInput, waypoints } from "./types";
 
 const repeatedWaypoints = Array.from({ length: 3 }, () => waypoints).flat();
 
-const calculateProgramDistance = (puzzleInput: PuzzleInput) => {
+// Part 1
+export const calculateProgramDistance = (puzzleInput: PuzzleInput): Part1Result => {
   let distance = 0;
   const prefixedInput = puzzleInput.toSpliced(0, 0, "r");
 
@@ -22,13 +23,7 @@ const rearrangeProgram = (puzzleInput: PuzzleInput) => {
   return puzzleInput;
 };
 
-const calculateRearrangedDistance = (puzzleInput: PuzzleInput) => {
+// Part 2
+export const calculateRearrangedDistance = (puzzleInput: PuzzleInput): Part2Result => {
   return calculateProgramDistance(rearrangeProgram(puzzleInput));
-};
-
-export const solution = (puzzleInput: PuzzleInput): Result => {
-  return {
-    distance: calculateProgramDistance(puzzleInput),
-    rearrangedDistance: calculateRearrangedDistance(puzzleInput),
-  };
 };

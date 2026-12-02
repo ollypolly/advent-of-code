@@ -1,4 +1,5 @@
 import { puzzleInput } from "./puzzle-input";
-import { solution } from "./solution";
+import { calculateProgramDistance, calculateRearrangedDistance } from "./solution";
 
-console.log(solution(puzzleInput));
+console.log(calculateProgramDistance(puzzleInput));
+console.log(calculateRearrangedDistance(puzzleInput));
