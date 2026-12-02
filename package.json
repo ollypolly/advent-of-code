@@ -18,7 +18,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@aoc/util": "workspace:^",
+    "@aoc/harness": "workspace:^",
     "@types/node": "^26.6.11",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",

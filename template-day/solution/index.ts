@@ -1,4 +1,8 @@
-import { puzzleInput } from './puzzle-input';
-import { solution } from './solution';
+import { run } from "@aoc/harness";
+import { puzzleInput } from "./puzzle-input";
+import { part1, part2 } from "./solution";
 
-console.log(solution(puzzleInput));
+run(puzzleInput, {
+  part1,
+  part2,
+});
