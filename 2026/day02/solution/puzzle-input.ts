@@ -1,5 +1,5 @@
 import { readInput } from "@aoc/util";
-import { PuzzleInput, RawInput, Waypoint, waypoints } from "./types";
+import { RawInput, Waypoint, Waypoints, waypoints } from "./types";
 
 const isWaypoint = (char: string): char is Waypoint => {
   return waypoints.some((wp) => wp === char);
@@ -7,4 +7,4 @@ const isWaypoint = (char: string): char is Waypoint => {
 
 export const formatInput = (input: RawInput) => input.split("").filter((wp) => isWaypoint(wp));
 
-export const puzzleInput: PuzzleInput = formatInput(readInput(import.meta.dirname));
+export const puzzleInput: Waypoints = formatInput(readInput(import.meta.dirname));

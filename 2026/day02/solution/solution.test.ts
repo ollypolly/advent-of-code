@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import { calculateProgramDistance, calculateRearrangedDistance } from "./solution";
-import { Part1Result, Part2Result, PuzzleInput } from "./types";
+import { Part1Result, Part2Result, Waypoints } from "./types";
 import { formatInput, puzzleInput } from "./puzzle-input";
 
-const expectPart1 = (input: PuzzleInput, result: Part1Result) =>
+const expectPart1 = (input: Waypoints, result: Part1Result) =>
   expect(calculateProgramDistance(input)).toStrictEqual(result);
 
-const expectPart2 = (input: PuzzleInput, result: Part2Result) =>
+const expectPart2 = (input: Waypoints, result: Part2Result) =>
   expect(calculateRearrangedDistance(input)).toStrictEqual(result);
 
 test("A robot with program roygbv would travel a total distance of 11", () => {
