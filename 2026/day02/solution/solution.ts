@@ -1,5 +1,7 @@
 import { Part1Result, Part2Result, Waypoint, Waypoints, waypoints } from "./types";
 
+const START_POSITION: Waypoint = "r";
+
 const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
   const fromIndex = waypoints.indexOf(from);
   const toIndex = waypoints.indexOf(to);
@@ -12,11 +14,10 @@ const distanceToWaypoint = (from: Waypoint, to: Waypoint) => {
 // Part 1
 export const calculateProgramDistance = (program: Waypoints): Part1Result => {
   let distance = 0;
-  // Add starting position
-  const prefixedInput = program.toSpliced(0, 0, "r");
+  const programWithStart = [START_POSITION, ...program];
 
-  prefixedInput.forEach((wp, index) => {
-    const nextWaypoint = prefixedInput[index + 1];
+  programWithStart.forEach((wp, index) => {
+    const nextWaypoint = programWithStart[index + 1];
 
     if (nextWaypoint) {
       distance += distanceToWaypoint(wp, nextWaypoint);
