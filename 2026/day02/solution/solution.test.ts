@@ -21,7 +21,7 @@ test("A robot with program vvvvvv would travel a total distance of 35", () => {
   expectPart1(formatInput("vvvvvv"), 35);
 });
 
-test("A robot with program from part1's input would travel a total distance of 3681", () => {
+test("A robot with program from the input would travel a total distance of 3681", () => {
   expectPart1(puzzleInput, 3681);
 });
 
@@ -35,4 +35,8 @@ test("The program groovyyoyo could be rearranged for a total distance of 55", ()
 
 test("The program roygbvroygbvroygbv could be rearranged for a total distance of 103", () => {
   expectPart2(formatInput("roygbvroygbvroygbv"), 103);
+});
+
+test("The program from the input could be rearranged for a total distance of 5935", () => {
+  expectPart2(puzzleInput, 5935);
 });
