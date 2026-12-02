@@ -10,5 +10,9 @@
   "rules": { "unicorn/filename-case": "error" },
   "env": {
     "builtin": true
-  }
+  },
+  "overrides": [{
+    "files": ["template-day/**"],
+    "rules": {"unicorn/no-empty-file": "allow"}
+  }]
 }
