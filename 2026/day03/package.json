@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "test": "vitest",
+    "dev": "tsx watch ./solution/index.ts",
+    "dev:debug": "tsx watch --inspect ./solution/index.ts",
+    "fetch-input": "tsx ../../scripts/fetch-input/fetch-input.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "name": "@aoc/2026-day03"
+}
