@@ -1,4 +1,4 @@
-import { NumberOfSquares, ForestMap, FourCoords, Coord, Coords } from "./types";
+import { NumberOfSquares, ForestMap, FourCoords, Coord } from "./types";
 
 export const part1 = (forestMap: ForestMap): NumberOfSquares => {
   return findSquares(forestMap);
