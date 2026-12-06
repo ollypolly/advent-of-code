@@ -1,4 +1,4 @@
-export type AmountOfSquares = number;
+export type NumberOfSquares = number;
 
 export type ForestMap = Tile[][];
 export const tiles = [".", "#"] as const;
