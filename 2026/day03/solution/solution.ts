@@ -45,7 +45,7 @@ const generateCoords = ({ x, y }: Coord, squareWidth: number, rotate?: boolean):
 
   const coords: FourCoords[] = [square];
 
-  if (rotate && squareWidth > 1) {
+  if (rotate) {
     for (let i = 1; i < squareWidth; i++) {
       coords.push(rotateCoords(square, i));
     }
