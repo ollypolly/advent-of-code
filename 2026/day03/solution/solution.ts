@@ -16,7 +16,7 @@ const findSquares = (
 ): NumberOfSquares => {
   const rows = forestMap.length;
   const cols = forestMap[0].length;
-  const maxSquareWidth = Math.max(rows, cols);
+  const maxSquareWidth = Math.min(rows, cols);
   let numberOfSquares = 0;
 
   for (let squareWidth = 1; squareWidth < maxSquareWidth; squareWidth++) {
