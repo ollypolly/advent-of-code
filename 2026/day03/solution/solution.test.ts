@@ -58,6 +58,14 @@ test("Non square map", () => {
   expectPart1(testInput, 1);
 });
 
+test("Wide map with squares touching the bottom row", () => {
+  const testInput = formatInput(`##....
+##....
+##....`);
+
+  expectPart1(testInput, 2);
+});
+
 test("1 square", () => {
   const testInput = formatInput(`#...#
 .....

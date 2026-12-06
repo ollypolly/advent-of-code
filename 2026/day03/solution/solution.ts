@@ -20,8 +20,8 @@ const findSquares = (
   let numberOfSquares = 0;
 
   for (let squareWidth = 1; squareWidth < maxSquareWidth; squareWidth++) {
-    for (let x = 0; x < rows - squareWidth; x++) {
-      for (let y = 0; y < cols - squareWidth; y++) {
+    for (let x = 0; x < cols - squareWidth; x++) {
+      for (let y = 0; y < rows - squareWidth; y++) {
         const coords = generateCoords({ x, y }, squareWidth, config?.allowRotations);
 
         numberOfSquares += coords.filter((coord) => isSquare(forestMap, coord)).length;
