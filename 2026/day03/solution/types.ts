@@ -1,5 +1,8 @@
 export type AmountOfSquares = number;
-export type ForestMap = string;
+
+export type ForestMap = Tile[][];
+export const tiles = [".", "#"] as const;
+export type Tile = (typeof tiles)[number];
 
 // reading grid[y][x]
 export type Coord = [x: number, y: number];
