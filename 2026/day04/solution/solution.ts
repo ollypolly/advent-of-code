@@ -1,7 +1,6 @@
 import { Barcodes, MinInstructions } from "./types";
 
 export const part1 = (barcodes: Barcodes): MinInstructions => {
-  console.log(barcodes);
   return 1;
 };
 

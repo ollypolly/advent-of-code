@@ -6,27 +6,27 @@ import { formatInput } from "./puzzle-input";
 const expectPart1 = makeExpectPart(part1);
 // const expectPart2 = makeExpectPart(part2);
 
-test("example test 1", () => {
+test("rgbrgbrgbr is 3", () => {
   const testInput = "rgbrgbrgbr";
   expectPart1(formatInput(testInput), 3);
 });
 
-test("example test 1", () => {
+test("?rv is 2", () => {
   const testInput = "?rv";
   expectPart1(formatInput(testInput), 2);
 });
 
-test("example test 1", () => {
+test("o??v???y is 5", () => {
   const testInput = "o??v???y";
   expectPart1(formatInput(testInput), 5);
 });
 
-test("example test 1", () => {
+test("??bg?v?? is 4", () => {
   const testInput = "??bg?v??";
   expectPart1(formatInput(testInput), 4);
 });
 
-test("example test 1", () => {
+test("??b????? is 1", () => {
   const testInput = "??b?????";
   expectPart1(formatInput(testInput), 1);
 });
