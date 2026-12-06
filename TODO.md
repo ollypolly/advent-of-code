@@ -8,8 +8,10 @@
   - readInput assumes where the input.txt is
   - unused package.json fields
 - visualizations vite app with optional visualization.ts in the packages - `p5.js`
-- Add `vitest` benchmarking to template
-  - Check big O notation on puzzles
+- Test input ratio on benchmarking
+  - Add some sort of makeInput function to create inputs from low n to high n
+  - const ratio = r.get("2n").latency.mean / r.get("n").latency.mean;
+  - expect(ratio).toBeLessThan(6);
 
 Example folder structure:
 

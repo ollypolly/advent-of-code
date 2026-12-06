@@ -37,6 +37,8 @@ importers:
 
   2026/day02: {}
 
+  2026/day03: {}
+
   packages/harness:
     devDependencies:
       '@types/node':
