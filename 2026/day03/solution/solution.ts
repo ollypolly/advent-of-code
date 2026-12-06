@@ -14,13 +14,13 @@ const findSquares = (
   forestMap: ForestMap,
   config?: { allowRotations: boolean },
 ): NumberOfSquares => {
-  const maxSquareSize = Math.max(forestMap.length, forestMap[0].length);
+  const maxSquareWidth = Math.max(forestMap.length, forestMap[0].length);
   let numberOfSquares = 0;
 
-  for (let gridSize = 1; gridSize < maxSquareSize; gridSize++) {
-    for (let x = 0; x < maxSquareSize - gridSize; x++) {
-      for (let y = 0; y < maxSquareSize - gridSize; y++) {
-        const coords = generateCoords([x, y], gridSize, config?.allowRotations);
+  for (let squareWidth = 1; squareWidth < maxSquareWidth; squareWidth++) {
+    for (let x = 0; x < maxSquareWidth - squareWidth; x++) {
+      for (let y = 0; y < maxSquareWidth - squareWidth; y++) {
+        const coords = generateCoords({ x, y }, squareWidth, config?.allowRotations);
 
         numberOfSquares += coords.filter((coord) => isSquare(forestMap, coord)).length;
       }
@@ -30,21 +30,41 @@ const findSquares = (
   return numberOfSquares;
 };
 
-const generateCoords = (origin: Coord, gridSize: number, rotate?: boolean): FourCoords[] => {
-  // Rotate coords clockwise until they are back to the start
+const generateCoords = ({ x, y }: Coord, squareWidth: number, rotate?: boolean): FourCoords[] => {
+  const adjustedX = x + squareWidth;
+  const adjustedY = y + squareWidth;
+
   const square: FourCoords = [
-    [origin[0], origin[1]],
-    [origin[0] + gridSize, origin[1]],
-    [origin[0], origin[1] + gridSize],
-    [origin[0] + gridSize, origin[1] + gridSize],
+    { x, y },
+    { x: adjustedX, y },
+    { x, y: adjustedY },
+    { x: adjustedX, y: adjustedY },
   ];
 
-  return [square];
+  const coords: FourCoords[] = [square];
+
+  if (rotate && squareWidth > 1) {
+    for (let i = 1; i < squareWidth; i++) {
+      coords.push(rotateCoords(square, i));
+    }
+  }
+
+  return coords;
 };
 
-const rotateCoords = (coords: Coords): Coords => {};
+const rotateCoords = (coords: FourCoords, increments: number): FourCoords => {
+  return [
+    // Top left
+    { x: coords[0].x + increments, y: coords[0].y },
+    // Top right
+    { x: coords[1].x, y: coords[1].y + increments },
+    // Bottom left
+    { x: coords[2].x, y: coords[2].y - increments },
+    // Bottom right
+    { x: coords[3].x - increments, y: coords[3].y },
+  ];
+};
 
-// Has tree at each corner
 const isSquare = (map: ForestMap, coords: FourCoords) => {
-  return coords.every((coord) => map[coord[1]][coord[0]] === "#");
+  return coords.every((coord) => map[coord.y][coord.x] === "#");
 };
