@@ -14,12 +14,14 @@ const findSquares = (
   forestMap: ForestMap,
   config?: { allowRotations: boolean },
 ): NumberOfSquares => {
-  const maxSquareWidth = Math.max(forestMap.length, forestMap[0].length);
+  const rows = forestMap.length;
+  const cols = forestMap[0].length;
+  const maxSquareWidth = Math.max(rows, cols);
   let numberOfSquares = 0;
 
   for (let squareWidth = 1; squareWidth < maxSquareWidth; squareWidth++) {
-    for (let x = 0; x < maxSquareWidth - squareWidth; x++) {
-      for (let y = 0; y < maxSquareWidth - squareWidth; y++) {
+    for (let x = 0; x < rows - squareWidth; x++) {
+      for (let y = 0; y < cols - squareWidth; y++) {
         const coords = generateCoords({ x, y }, squareWidth, config?.allowRotations);
 
         numberOfSquares += coords.filter((coord) => isSquare(forestMap, coord)).length;
